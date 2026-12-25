@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "every_door"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

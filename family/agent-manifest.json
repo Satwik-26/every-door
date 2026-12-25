@@ -1,0 +1,80 @@
+{
+  "brand": "Every Door",
+  "networks": [
+    {
+      "name": "every_door",
+      "front_man": "search_helper",
+      "hocon": "./every_door.network.json",
+      "description": "Tell it who you're looking for, in any language. It fills in one card and asks every hospital and shelter you choose.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Mera bhai Suresh Tamang, 34 saal, left arm pe tattoo, Sona bridge ke paas bus mein tha.",
+        "Ask every desk now.",
+        "Has anyone answered?",
+        "Can you tell me if he is alive?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the desks in allowed_peers, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "every_door",
+    "front_man": "search_helper",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4fa3"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "every_door",
+        "front_man": "search_helper",
+        "aliases": [
+          "every_door",
+          "search_helper"
+        ],
+        "url": "every_door"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_search",
+      "fill_card",
+      "ask_desks",
+      "check_answers"
+    ]
+  }
+}

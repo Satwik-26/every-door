@@ -1,0 +1,36 @@
+// Drives the real pages: node server.mjs first, then node test/flow.mjs [screenshot folder]
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const { chromium } = createRequire("/opt/")("playwright");
+const shots = process.argv[2], browser = await chromium.launch();
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }), page = await ctx.newPage();
+const shot = (p, name) => shots && p.screenshot({ path: `${shots}/${name}.png`, fullPage: true });
+const errors = [], posts = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("request", (r) => { if (r.url().endsWith("/api/ask")) posts.push(r.postDataJSON()); });
+await page.goto("http://127.0.0.1:8080/");
+await page.waitForFunction(() => !document.querySelector("#assistant-status").textContent.startsWith("Connecting"));
+for (const [k, v] of Object.entries({ name: "Suresh Tamang", age: "34", marks: "tattoo on left arm", askerName: "Asha", askerPhone: "+00 555 0199", relation: "sister" })) await page.fill(`[name=${k}]`, v);
+await page.click("text=Choose who to ask");
+await shot(page, "1-consent");
+await page.click("text=Don't send");
+assert.equal(posts.length, 0, "refusing sends nothing");
+await page.click("text=Choose who to ask");
+await page.click("text=Send to ticked desks");
+await page.waitForSelector("article.waiting");
+assert.equal(posts.length, 1);
+const waiting = await page.textContent("#answers");
+const room = await page.evaluate(() => sessionStorage.getItem("room"));
+const staff = await ctx.newPage();
+await staff.goto(`http://localhost:8081/staff/#${room}`);
+await staff.waitForSelector("article"); await shot(staff, "2-staff");
+await staff.click("article >> nth=0 >> text=Tell the family");
+await staff.waitForFunction(() => document.querySelector("article [role=alert]").textContent); // refused without the person's yes
+assert.equal(await page.textContent("#answers"), waiting);
+await staff.check("article >> nth=0 >> input"); await staff.click("article >> nth=0 >> text=Tell the family");
+await staff.waitForSelector(".done");
+await page.waitForSelector("article.found", { timeout: 8000 }); await shot(page, "3-answer");
+console.log(await page.textContent("#answers"));
+const other = await (await browser.newContext()).newPage();
+await other.goto("http://localhost:8081/staff/"); await other.waitForSelector("text=No requests yet");
+assert.deepEqual(errors, []); await browser.close(); console.log("flow ok");

@@ -1,0 +1,1 @@
+{ "name": "every-door", "private": true, "type": "module", "scripts": { "test": "node --test \"test/*.test.mjs\"", "start": "node server.mjs" }, "dependencies": { "any-ascii": "0.3.3" } }

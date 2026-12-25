@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "riverside_hospital",
+      "front_man": "desk_helper",
+      "aliases": [
+        "riverside_hospital",
+        "desk_helper"
+      ],
+      "url": "riverside_hospital"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
