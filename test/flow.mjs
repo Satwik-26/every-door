@@ -10,15 +10,15 @@ page.on("pageerror", (e) => errors.push(e.message));
 page.on("request", (r) => { if (r.url().endsWith("/api/ask")) posts.push(r.postDataJSON()); });
 await page.goto("http://127.0.0.1:8080/");
 await page.waitForFunction(() => !document.querySelector("#assistant-status").textContent.startsWith("Connecting"));
-for (const [k, v] of Object.entries({ name: "Suresh Tamang", age: "34", marks: "tattoo on left arm", askerName: "Asha", askerPhone: "+00 555 0199", relation: "sister" })) await page.fill(`[name=${k}]`, v);
+await page.click("text=A sister looking for Suresh");
 await page.click("text=Choose who to ask");
 await shot(page, "1-consent");
 await page.click("text=Don't send");
 assert.equal(posts.length, 0, "refusing sends nothing");
 await page.click("text=Choose who to ask");
 await page.click("text=Send to ticked desks");
-await page.waitForSelector("article.waiting");
-assert.equal(posts.length, 1);
+await page.waitForFunction(() => document.querySelectorAll("article.waiting").length === 4);
+assert.equal(posts.length, 4, "one request to each desk");
 const waiting = await page.textContent("#answers");
 const room = await page.evaluate(() => sessionStorage.getItem("room"));
 const staff = await ctx.newPage();
@@ -33,4 +33,19 @@ await page.waitForSelector("article.found", { timeout: 8000 }); await shot(page,
 console.log(await page.textContent("#answers"));
 const other = await (await browser.newContext()).newPage();
 await other.goto("http://localhost:8081/staff/"); await other.waitForSelector("text=No requests yet");
+for (const port of [8082, 8083, 8084]) { // no other desk has a match, and the family isn't told
+  await staff.goto("about:blank"); await staff.goto(`http://localhost:${port}/staff/#${room}`); await staff.waitForSelector("text=is looking for");
+  console.log(port, (await staff.textContent("#requests")).slice(0, 160));
+}
+assert.equal(await page.locator("article.waiting").count(), 3);
+for (const port of [8080, 8081]) for (const path of ["desks/riverside.mjs", "server.mjs", "../../desks/riverside.mjs", "%2e%2e/%2e%2e/desks/riverside.mjs"]) assert.equal((await fetch(`http://localhost:${port}/${path}`)).status, 404);
+// The boy who can't say his name: staff can't release him, only ask the family to get in touch.
+await page.click("text=A father looking for his son"); await page.click("text=Choose who to ask"); await page.click("text=Send to ticked desks");
+await page.waitForFunction(() => document.querySelectorAll("#answers article").length === 8);
+await staff.goto("about:blank"); await staff.goto(`http://localhost:8081/staff/#${room}`); await staff.waitForSelector("text=No name given");
+const boy = staff.locator("section", { hasText: "Bikash" });
+assert.equal(await boy.locator("text=Tell the family").count(), 0); await shot(staff, "4-boy");
+await boy.locator("text=Ask family to contact us").first().click(); await page.waitForSelector("article.contact", { timeout: 8000 });
+const phone = await browser.newPage({ viewport: { width: 390, height: 844 } }); await phone.goto("http://127.0.0.1:8080/"); await phone.click("text=A sister looking for Suresh"); await phone.waitForTimeout(900);
+assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll on a phone"); await shot(phone, "5-phone"); await phone.click("text=Choose who to ask"); await shot(phone, "6-phone-consent");
 assert.deepEqual(errors, []); await browser.close(); console.log("flow ok");

@@ -3,7 +3,6 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { Desk } from "./lib/desk.mjs";
-import * as riverside from "./desks/riverside/desk-data.mjs";
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".hocon": "text/plain" };
 const PUBLIC = /^\/(agent-manifest|links|agent-mcp|[a-z_]+\.network)\.json$|^\/\.well-known\//;
@@ -30,7 +29,7 @@ export function serve({ root, port, host, desk }) {
         return send(status, JSON.stringify(out), undefined, cors);
       }
       const file = normalize(path.endsWith("/") ? `${path}index.html` : path);
-      if (file.includes("desk-data") || file.includes("..")) return send(404, "Not found", "text/plain");
+      if (file.includes("..")) return send(404, "Not found", "text/plain");
       const more = PUBLIC.test(path) ? { "access-control-allow-origin": "*" } : {};
       if (path === "/runtime/sandbox-worker.js") more["content-security-policy"] = "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'";
       return send(200, await readFile(join(root, file)), TYPES[extname(file)] || "application/octet-stream", more);
@@ -39,7 +38,14 @@ export function serve({ root, port, host, desk }) {
 }
 const here = import.meta.dirname;
 if (process.argv[1] === import.meta.filename) {
-  serve({ root: join(here, "family"), port: 8080, host: "127.0.0.1" });
-  serve({ root: join(here, "desks/riverside"), port: 8081, host: "127.0.0.1", desk: new Desk({ ...riverside, store: memory() }) });
-  console.log("Family: http://127.0.0.1:8080/\nRiverside Hospital: http://localhost:8081/");
+  const { build, loadDesks, LOCAL } = await import("./build.mjs");
+  const desks = await loadDesks();
+  await build(LOCAL, desks);
+  serve({ root: join(here, "dist/family"), port: 8080, host: "127.0.0.1" });
+  console.log(`Every Door: ${LOCAL.family}/`);
+  for (const d of desks) {
+    const origin = LOCAL.desks[d.info.id];
+    serve({ root: join(here, "dist", d.info.id), port: Number(new URL(origin).port), host: "127.0.0.1", desk: new Desk({ ...d, store: memory() }) });
+    console.log(`${d.info.name}: ${origin}/`);
+  }
 }

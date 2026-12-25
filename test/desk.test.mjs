@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Desk } from "../lib/desk.mjs";
 import { nameScore, findMatches } from "../lib/match.mjs";
-import { info, list } from "../desks/riverside/desk-data.mjs";
+import { info, list } from "../desks/riverside.mjs";
 
 const room = "a".repeat(20), asker = { name: "Test", phone: "1" };
 const open = () => { const m = new Map(); return new Desk({ info, list, store: { get: async (k) => structuredClone(m.get(k)), set: async (k, v) => void m.set(k, structuredClone(v)) } }); };
