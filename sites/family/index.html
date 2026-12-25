@@ -9,20 +9,20 @@
 </head>
 <body>
 <nav class="demo-bar" aria-label="Demo: whose screen to see"><span>Demo: see it as</span><strong>Family</strong><span id="staff-links"></span></nav>
-<header><p class="demo">Demo. The valley, the desks and every person in them are made up.</p>
+<header class="wide"><p class="demo">Demo. The valley, the desks and every person in them are made up.</p>
 <h1>Tell us once. We'll ask every door.</h1>
 <p class="lead">Describe who you're looking for. Each hospital and shelter checks its own private list, and nobody's details go on a public website.</p></header>
-<main>
-<section aria-labelledby="eh"><h2 id="eh">Try a made-up example</h2>
+<main class="wide">
+<section class="full" aria-labelledby="eh"><h2 id="eh">Try a made-up example</h2>
 <p>No AI key needed. This fills in the card with details written in advance. Sending, matching and answering are real.</p>
 <div id="examples"></div><blockquote id="example-says" aria-live="polite" hidden></blockquote></section>
 <section id="assistant" aria-labelledby="ah"><h2 id="ah">Tell us about them</h2>
 <p>Write it however it comes, in any language. The assistant fills in the card for you to check.</p>
 <p class="note">What you type here goes to the AI company you choose in the settings below. You can skip the assistant and fill in the card yourself. Your phone number is never shown to the AI if you type it only in the card.</p>
 <p id="assistant-status" role="status">Connecting the assistant. If this message stays, fill in the card yourself.</p>
-<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div>
+<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="settings"></div><details class="agents"><summary>Agents on this page</summary><div data-ns-slot="agents"></div></details></div>
 </section>
-<section aria-labelledby="ch"><h2 id="ch">Check the card</h2>
+<div class="side"><section aria-labelledby="ch"><h2 id="ch">Check the card</h2>
 <form id="card" novalidate>
 <label>Their name <input name="name" maxlength="80" autocomplete="off"></label>
 <label>Other spellings, with commas <input name="spellings" maxlength="400" autocomplete="off"></label>
@@ -37,6 +37,6 @@
 <p id="card-error" role="alert"></p>
 <button type="submit">Choose who to ask</button>
 </form></section>
-<section aria-labelledby="dh"><h2 id="dh">Answers</h2><div id="answers" aria-live="polite"><p>You haven't asked anyone yet.</p></div></section>
+<section aria-labelledby="dh"><h2 id="dh">Answers</h2><div id="answers" aria-live="polite"><p>You haven't asked anyone yet.</p></div></section></div>
 </main>
 </body></html>

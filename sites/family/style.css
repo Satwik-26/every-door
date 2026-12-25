@@ -24,3 +24,6 @@ article.found h3, article.contact h3, .done { color: var(--good); } article labe
 blockquote { margin: 16px 0 0; padding: 0 0 0 14px; border-left: 3px solid var(--line); }
 .demo-bar { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 10px 20px; background: #1d2433; color: #cdd4e2; font-size: .9rem; } .demo-bar #staff-links { display: contents; }
 .demo-bar a { color: #fff; } .demo-bar strong { color: #1d2433; background: #fff; border-radius: 999px; padding: 2px 12px; }
+.agents { margin-top: 12px; } .agents summary { cursor: pointer; }
+.consent .actions { position: sticky; bottom: -24px; margin: 0 -24px -24px; padding: 8px 24px 20px; background: #fff; border-top: 1px solid var(--line); }
+@media (min-width: 1040px) { .wide { max-width: 1180px; } main.wide { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; } .full { grid-column: 1 / -1; } }

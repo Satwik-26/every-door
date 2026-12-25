@@ -69,11 +69,12 @@ export class App {
         label.append(tick, el("span", d.name), el("small", `${d.place}. Sent to ${new URL(d.origin).host}`)); picks.append(label);
       }
       const go = el("button", "Send to ticked desks", { type: "button" }), no = el("button", "Don't send", { type: "button", className: "plain" });
+      const actions = el("div", undefined, { className: "actions" }); actions.append(go, no);
       const ticked = () => [...picks.querySelectorAll("input:checked")].map((i) => i.value);
       picks.addEventListener("change", () => { go.disabled = !ticked().length; });
       go.addEventListener("click", () => box.close("send")); no.addEventListener("click", () => box.close(""));
       box.addEventListener("close", () => { const out = box.returnValue === "send" ? ticked() : []; box.remove(); resolve(out); });
-      box.append(title, el("p", "Every desk gets the same card. Each will say it's waiting until staff have checked, even if there's no match."), sent, picks, go, no);
+      box.append(title, el("p", "Every desk gets the same card. Each will say it's waiting until staff have checked, even if there's no match."), sent, picks, actions);
       document.body.append(box); box.showModal();
     });
   }
