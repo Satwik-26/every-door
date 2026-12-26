@@ -8,8 +8,10 @@ import { join } from "node:path";
 const here = import.meta.dirname, dist = join(here, "dist");
 const BUILD_NETWORK = process.env.BUILD_NETWORK || join(here, "../cognizant-ai-labs/agentic-web/skills/agentify-website/scripts/build_network.mjs");
 const ORDER = ["riverside", "hillview", "school", "camp"];
-export const LOCAL = { family: "http://127.0.0.1:8080", desks: { riverside: "http://localhost:8081", hillview: "http://localhost:8082", school: "http://localhost:8083", camp: "http://localhost:8084" } };
-export const loadDesks = () => Promise.all(ORDER.map((id) => import(`./desks/${id}.mjs`)));
+// The demo's four desks first, then any made with kit/make-desk.mjs.
+const IDS = (await readdir(join(here, "desks"))).filter((f) => f.endsWith(".mjs")).map((f) => f.slice(0, -4)).sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
+export const LOCAL = { family: "http://127.0.0.1:8080", desks: Object.fromEntries(IDS.map((id, i) => [id, `http://localhost:${8081 + i}`])) };
+export const loadDesks = () => Promise.all(IDS.map((id) => import(`./desks/${id}.mjs`)));
 
 const json = (path, value) => writeFile(path, JSON.stringify(value, null, 2));
 async function fill(folder, words) {

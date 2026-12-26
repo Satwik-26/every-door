@@ -1,3 +1,9 @@
 node_modules
 dist
 out
+# Real lists made with the kit stay out of git. Only the demo desks are shared.
+desks/*
+!desks/riverside.mjs
+!desks/hillview.mjs
+!desks/school.mjs
+!desks/camp.mjs
