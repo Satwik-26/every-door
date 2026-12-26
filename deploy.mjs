@@ -3,7 +3,7 @@ import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { build, loadDesks } from "./build.mjs";
 const here = import.meta.dirname, out = join(here, "out");
-export const LIVE = { family: "https://every-door.vercel.app", desks: Object.fromEntries(["riverside", "hillview", "school", "camp"].map((id) => [id, `https://every-door-${id}.vercel.app`])) };
+export const LIVE = { family: "https://every-door-family.vercel.app", desks: Object.fromEntries(["riverside", "hillview", "school", "camp"].map((id) => [id, `https://every-door-${id}.vercel.app`])) };
 const cors = { "access-control-allow-origin": "*" }, safe = { "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" };
 const desks = await loadDesks();
 await build(LIVE, desks);
