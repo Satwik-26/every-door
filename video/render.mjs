@@ -8,7 +8,7 @@ const lengths = JSON.parse(await readFile(join(voice, "lengths.json"), "utf8"));
 const at = (clip, [mark, off]) => clips[clip].marks[mark].t + off;
 let T = 0; const lines = [], scenes = SCENES.map((s) => {
   const start = T; let t = T + (s.id === "open" ? 0.3 : 0.15);
-  (s.say || []).forEach(([line, pause], i) => { const len = lengths[`${s.id}-${i}`]; lines.push({ text: line, start: t, end: t + len, file: `${s.id}-${i}.wav` }); t += len + pause; });
+  (s.say || []).forEach(([line, pause], i) => { const len = lengths[`${s.id}-${i}`]; lines.push({ text: line, start: t, end: t + len, file: `${s.id}-${i}.wav` }); t += len + pause + 0.35; }); // this voice talks fast, so give each line room
   if (s.split) { const from = at("nurse", ["release", 0.6]), gap = at("family", ["found", 0]) - from, shown = Math.min(gap, 3.6); s = { ...s, from, gap, shown, dur: shown + 3.2 }; }
   const dur = s.dur || t - start; T += dur;
   if (!s.clip) return { ...s, start, dur };
