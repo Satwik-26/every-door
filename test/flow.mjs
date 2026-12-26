@@ -48,4 +48,12 @@ assert.equal(await boy.locator("text=Tell the family").count(), 0); await shot(s
 await boy.locator("text=Ask family to contact us").first().click(); await page.waitForSelector("article.contact", { timeout: 8000 });
 const phone = await browser.newPage({ viewport: { width: 390, height: 844 } }); await phone.goto("http://127.0.0.1:8080/"); await phone.click("text=A sister looking for Suresh"); await phone.waitForTimeout(900);
 assert.ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "no sideways scroll on a phone"); await shot(phone, "5-phone"); await phone.click("text=Choose who to ask"); await shot(phone, "6-phone-consent");
+// Planted instructions and code: nothing runs on the staff page, and the card can't change behind an open approval box.
+const bad = await (await browser.newContext()).newPage(); await bad.goto("http://127.0.0.1:8080/"); await bad.waitForFunction(() => document.querySelector("#staff-links a"));
+await bad.click("text=A sister looking for Suresh"); await bad.fill("[name=askerName]", "<img src=x onerror=window.hacked=1>");
+await bad.click("text=Choose who to ask"); let sent = 0; bad.on("request", (r) => { if (r.url().endsWith("/api/ask")) sent += 1; });
+await bad.evaluate(async () => (await import("./page.js")).App.page.fillCard({ name: "Someone Else" }));
+await bad.click("text=Send to ticked desks"); await bad.waitForSelector("text=The card changed while you were choosing"); assert.equal(sent, 0);
+await bad.click("text=Choose who to ask"); await bad.click("text=Send to ticked desks"); await bad.waitForFunction(() => document.querySelectorAll("#answers article").length === 4);
+await bad.goto(`http://localhost:8081/staff/#${await bad.evaluate(() => sessionStorage.getItem("room"))}`); await bad.waitForSelector("text=<img src=x"); assert.equal(await bad.evaluate(() => window.hacked), undefined);
 assert.deepEqual(errors, []); await browser.close(); console.log("flow ok");

@@ -3,10 +3,10 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { Desk } from "./lib/desk.mjs";
+import { memoryStore } from "./lib/memory-store.mjs";
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".hocon": "text/plain" };
 const PUBLIC = /^\/(agent-manifest|links|agent-mcp|[a-z_]+\.network)\.json$|^\/\.well-known\//;
-const memory = () => { const m = new Map(); return { get: async (k) => structuredClone(m.get(k)), set: async (k, v) => void m.set(k, structuredClone(v)) }; };
 
 export function serve({ root, port, host, desk }) {
   return createServer(async (req, res) => {
@@ -45,7 +45,7 @@ if (process.argv[1] === import.meta.filename) {
   console.log(`Every Door: ${LOCAL.family}/`);
   for (const d of desks) {
     const origin = LOCAL.desks[d.info.id];
-    serve({ root: join(here, "dist", d.info.id), port: Number(new URL(origin).port), host: "127.0.0.1", desk: new Desk({ ...d, store: memory() }) });
+    serve({ root: join(here, "dist", d.info.id), port: Number(new URL(origin).port), host: "127.0.0.1", desk: new Desk({ ...d, store: memoryStore() }) });
     console.log(`${d.info.name}: ${origin}/`);
   }
 }

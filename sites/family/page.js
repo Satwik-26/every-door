@@ -95,8 +95,11 @@ export class App {
     const check = this.checkAsk(), error = document.querySelector("#card-error");
     error.textContent = check.ok ? "" : check.reason;
     if (!check.ok) { this.form.elements[check.field]?.focus(); return; }
-    const ids = await this.consent();
-    if (ids.length) await this.send(ids);
+    const shown = this.version, ids = await this.consent();
+    if (!ids.length) return;
+    // The assistant can edit the card while the box is open. Send only what the visitor saw.
+    if (shown !== this.version) { error.textContent = "The card changed while you were choosing. Look at it again, then send."; return; }
+    await this.send(ids);
   }
   async checkAnswers() {
     await Promise.all(this.asked.filter((a) => a.receipt && a.status === "waiting").map(async (a) => {

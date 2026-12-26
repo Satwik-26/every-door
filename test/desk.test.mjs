@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Desk } from "../lib/desk.mjs";
+import { memoryStore } from "../lib/memory-store.mjs";
 import { nameScore, findMatches } from "../lib/match.mjs";
 import { info, list } from "../desks/riverside.mjs";
 
 const room = "a".repeat(20), asker = { name: "Test", phone: "1" };
-const open = () => { const m = new Map(); return new Desk({ info, list, store: { get: async (k) => structuredClone(m.get(k)), set: async (k, v) => void m.set(k, structuredClone(v)) } }); };
+const open = () => new Desk({ info, list, store: memoryStore() });
 const suresh = { name: "Suresh Tamang", age: 34, sex: "male", marks: "tattoo on left arm", lastSeen: "bus near Sona bridge" };
 
 test("finds a name written in another script, and one name out of two", () => {
@@ -30,7 +31,8 @@ test("match, no match, declined and unknown all look the same to the family", as
 test("release needs the person's yes, and people who can't answer are never released", async () => {
   const d = open(), [, r] = await d.ask({ person: suresh, asker, room }, "v1");
   assert.equal((await d.decide({ receipt: r.receipt, recordId: "R-01", decision: "release", room }))[0], 409);
-  assert.equal((await d.decide({ receipt: r.receipt, recordId: "R-04", decision: "release", agreed: true, room }))[0], 409);
+  const [, boy] = await d.ask({ person: { name: "Bikash", age: 8, sex: "male", marks: "red football shirt" }, asker, room }, "v1");
+  assert.equal((await d.decide({ receipt: boy.receipt, recordId: "R-04", decision: "release", agreed: true, room }))[0], 409);
   assert.equal((await d.decide({ receipt: r.receipt, recordId: "R-01", decision: "release", agreed: true, room: "b".repeat(20) }))[0], 404);
   assert.equal((await d.decide({ receipt: r.receipt, recordId: "R-01", decision: "release", agreed: true, room }))[0], 200);
   assert.equal((await d.answer(r.receipt))[1].status, "found");
