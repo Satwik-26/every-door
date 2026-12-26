@@ -36,7 +36,7 @@ function setup({ scenes, lines, clips }) {
   const bar = (label, dx = 0, dw = 1920) => { g.fillStyle = "#dfe3ec"; g.fillRect(dx, 0, dw, BAR); ["#c5cbd8", "#c5cbd8", "#c5cbd8"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(dx + 26 + i * 24, BAR / 2, 7, 0, 7); g.fill(); }); font(22, 500); const w = g.measureText(label).width + 60; box(dx + dw / 2 - w / 2, 6, w, 34, 17, "#fff"); g.fillStyle = INK; g.textAlign = "center"; g.fillText(label, dx + dw / 2, 31); };
   const tag = (text, x, y, c = INK) => { font(24, 600); const w = g.measureText(text).width + 36; box(x, y, w, 44, 22, c); g.fillStyle = "#fff"; g.textAlign = "left"; g.fillText(text, x + 18, y + 31); };
   const cards = {
-    why(k) { g.fillStyle = INK; g.fillRect(0, 0, 1920, SUB); g.textAlign = "left"; g.globalAlpha = ease(k / 0.6); font(76, 600); g.fillStyle = "#fff"; wrap("“How many places are we supposed to visit to search for one missing person?”", 1300).forEach((r, i) => g.fillText(r, 235, 380 + i * 98)); g.globalAlpha = ease((k - 0.8) / 0.6); font(32); g.fillStyle = "#b8c0d4"; g.fillText("A man searching after the Nepal floods. The Kathmandu Post, 31 August 2026", 235, 740); g.globalAlpha = 1; },
+    why(k, s) { drawDoors(g, k, lines.filter((l) => l.file.startsWith("why-")).map((l) => l.start - s.start), 1920, SUB); },
     test(k) { g.fillStyle = "#f4f6fb"; g.fillRect(0, 0, 1920, SUB); g.textAlign = "left"; g.fillStyle = INK; font(56, 700); g.fillText("The right person found, out of 200 made-up searches", 235, 220);
       [["Exact search", 8, "#8b93a7", 2.2], ["Every Door", 199, BLUE, 7.4]].forEach(([n, v, c, when], i) => { const y = 330 + i * 190, e = ease((k - when) / 0.9); font(38, 600); g.fillStyle = INK; g.fillText(n, 235, y); box(235, y + 24, 1200, 74, 10, "#e3e7f1"); if (e > 0) { box(235, y + 24, Math.max(20, (1200 * v * e) / 200), 74, 10, c); font(54, 700); g.fillStyle = INK; g.fillText(`${Math.round(v * e)}`, 1470, y + 80); } });
       font(28); g.fillStyle = "#4a5268"; g.fillText("The code that found them is plain matching, not AI. For people who weren't on the list, staff still saw", 235, 770); g.fillText("a possible match 44% of the time, so a person always checks before anything is sent.", 235, 810); },
@@ -44,7 +44,7 @@ function setup({ scenes, lines, clips }) {
   };
   window.draw = async (T) => {
     const s = scenes.findLast((x) => x.start <= T) || scenes[0], k = T - s.start, u = k / s.dur; g.globalAlpha = 1;
-    if (s.card) cards[s.card](k);
+    if (s.card) cards[s.card](k, s);
     else if (s.split) { const quick = s.gap / s.shown, t = s.from + (k < s.shown ? k * quick : s.gap + k - s.shown); await view("nurse", t, [370, 20, 700], 0, 956); const z = ease((k - s.shown - 0.2) / 0.9); await view("family", t, [700 + 45 * z, 90 + 130 * z, 720 - 160 * z], 964, 956); g.fillStyle = INK; g.fillRect(956, 0, 8, SUB); bar("every-door-riverside.vercel.app", 0, 956); bar("every-door-family.vercel.app", 964, 956); tag("The nurse", 28, TOP + H - 72); tag("The sister", 992, TOP + H - 72); if (quick > 1.1 && k < s.shown) tag(`Sped up ${quick.toFixed(1)}×`, 1700, TOP + 20, "#92580a"); }
     else { let i = s.cam.findLastIndex((c) => c[0] <= u); const a = s.cam[i], b = s.cam[Math.min(i + 1, s.cam.length - 1)], e = b === a ? 0 : ease((u - a[0]) / (b[0] - a[0])); await view(s.clip[0], Math.min(s.to, s.from + k * s.rate), [1, 2, 3].map((j) => a[j] + (b[j] - a[j]) * e), 0, 1920); bar(s.label);
       if (s.rate > 1.1) tag(`Sped up ${s.rate.toFixed(1)}×`, 1700, TOP + 20, "#92580a");
@@ -54,7 +54,7 @@ function setup({ scenes, lines, clips }) {
     const first = scenes[0] === s && k < 0.01; if (!first && k < 0.12 && !s.clip) { /* hard cuts between pages, no fades */ }
   };
 }
-const browser = await chromium.launch(), open = async () => { const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto(url); await p.evaluate(setup, { scenes, lines, clips }); return p; };
+const browser = await chromium.launch(), open = async () => { const p = await browser.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto(url); await p.addScriptTag({ path: join(import.meta.dirname, "doors.js") }); await p.evaluate(setup, { scenes, lines, clips }); return p; };
 const grab = async (p, t) => { await p.evaluate((t) => window.draw(t), t); return p.screenshot({ type: "jpeg", quality: 96 }); };
 await mkdir(join(outFile, "..", "parts"), { recursive: true });
 if (stills) { const p = await open(); for (const t of stills.split(",").map(Number)) await writeFile(outFile.replace(/\.mp4$/, `-${String(t).padStart(5, "0")}.jpg`), await grab(p, t)); }

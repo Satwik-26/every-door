@@ -3,7 +3,7 @@
 export const SCENES = [
   { id: "open", clip: ["family", ["typing", -0.6], ["sent", 0.2]], cam: [[0, 165, 90, 800], [0.8, 165, 90, 800], [1, 165, 90, 800]], label: "every-door-family.vercel.app",
     say: [["This is Every Door.", 0.3], ["After a disaster, a family describes a missing person once, in their own words, and asks every hospital and shelter at the same time.", 0.4]] },
-  { id: "why", card: "why", say: [["After Nepal's floods in August 2026, families went from hospital to hospital.", 0.3, "After Nepal's floods in August twenty twenty-six, families went from hospital to hospital."], ["One public list isn't the answer.", 0.2], ["A list that helps a sister also helps a stalker.", 0.5]] },
+  { id: "why", card: "why", say: [["After Nepal's floods in August 2026, families went from hospital to hospital.", 0.3, "After Nepal's floods in August twenty twenty-six, families went from hospital to hospital."], ["One public list isn't the answer.", 0.2], ["A list that helps a sister also helps a stalker.", 0.5], ["So here, one message goes to every door, and each door checks its own private list.", 0.6]] },
   { id: "ai", clip: ["family", ["sent", 0.2], ["asked", 0]], cam: [[0, 165, 20, 800], [0.3, 165, 20, 800], [0.45, 150, 0, 1180], [1, 150, 0, 1180]], label: "every-door-family.vercel.app", note: "“My brother Suresh Tamang, 34, has a tattoo on his left arm. He was on a bus near Sona bridge.”",
     say: [["A sister types the way she talks, mixing Hindi and English.", 0.2], ["The AI agent on the page turns it into one card, in English.", 0.3]] },
   { id: "card", clip: ["family", ["card", 0], ["choose", 0]], cam: [[0, 720, 215, 680], [0.3, 720, 215, 680], [0.5, 720, 235, 680], [1, 720, 235, 680]], label: "every-door-family.vercel.app",
