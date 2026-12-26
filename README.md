@@ -4,6 +4,8 @@
 
 Live demo: https://every-door-family.vercel.app (no AI key needed for the examples)
 
+Two minute video: https://youtu.be/n9q09zikFLc
+
 After a disaster, families go from hospital to hospital asking the same question. One public list isn't the answer: a list that helps a sister find her brother also helps a stalker find his victim.
 
 Everyone in this demo is made up. **Don't use it with real people yet** (see [What's missing](#whats-missing)).
@@ -50,6 +52,10 @@ See [kit/README.md](kit/README.md).
 - The four demo desks run on one hosting account and share one database, with separate keys for each desk. Real desks would run their own.
 - Name matching is strong for Hindi and Nepali and weaker for Thai, Arabic and Burmese.
 - Real hospitals would have to join, and their privacy rules would have to be checked first.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The `runtime/` folder is Apache 2.0, see [runtime/LICENSE.txt](runtime/LICENSE.txt).
 
 ## Credits
 
