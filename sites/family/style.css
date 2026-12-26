@@ -27,3 +27,5 @@ blockquote { margin: 16px 0 0; padding: 0 0 0 14px; border-left: 3px solid var(-
 .agents { margin-top: 12px; } .agents summary { cursor: pointer; }
 .consent .actions { position: sticky; bottom: -24px; margin: 0 -24px -24px; padding: 8px 24px 20px; background: #fff; border-top: 1px solid var(--line); }
 @media (min-width: 1040px) { .wide { max-width: 1180px; } main.wide { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; align-items: start; } .full { grid-column: 1 / -1; } }
+/* The kit makes this 13px, which is hard to read and makes iPhones zoom in. */
+#agent-app #ns-input { font-size: 16px; }

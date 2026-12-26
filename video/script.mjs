@@ -1,0 +1,26 @@
+// The whole video in order. say: [line, pause after in seconds, spoken form if it differs].
+// clip: which recording, from which moment to which. cam: where the view is at each point, as [share of the scene, x, y, width] on a 1480 by 722 page.
+export const SCENES = [
+  { id: "open", clip: ["family", ["typing", -0.6], ["sent", 0.2]], cam: [[0, 165, 90, 800], [0.8, 165, 90, 800], [1, 165, 90, 800]], label: "every-door-family.vercel.app",
+    say: [["This is Every Door.", 0.3], ["After a disaster, a family describes a missing person once, in their own words, and asks every hospital and shelter at the same time.", 0.4]] },
+  { id: "why", card: "why", say: [["After Nepal's floods in August 2026, families went from hospital to hospital.", 0.3, "After Nepal's floods in August twenty twenty-six, families went from hospital to hospital."], ["One public list isn't the answer.", 0.2], ["A list that helps a sister also helps a stalker.", 0.5]] },
+  { id: "ai", clip: ["family", ["sent", 0.2], ["asked", 0]], cam: [[0, 165, 20, 800], [0.3, 165, 20, 800], [0.45, 150, 0, 1180], [1, 150, 0, 1180]], label: "every-door-family.vercel.app", note: "“My brother Suresh Tamang, 34, has a tattoo on his left arm. He was on a bus near Sona bridge.”",
+    say: [["A sister types the way she talks, mixing Hindi and English.", 0.2], ["The AI agent on the page turns it into one card, in English.", 0.3]] },
+  { id: "card", clip: ["family", ["card", 0], ["choose", 0]], cam: [[0, 720, 215, 680], [0.3, 720, 215, 680], [0.5, 720, 235, 680], [1, 720, 235, 680]], label: "every-door-family.vercel.app",
+    say: [["She checks it, and adds her own name and phone herself.", 0.2], ["The AI never sees those.", 0.4]] },
+  { id: "consent", clip: ["family", ["consent", 0], ["approve", 0.9]], cam: [[0, 390, 30, 700], [0.35, 390, 30, 700], [0.55, 390, 370, 700], [1, 390, 370, 700]], label: "every-door-family.vercel.app",
+    say: [["Nothing leaves until she sees exactly what's sent, and to whom.", 0.25], ["One yes reaches four desks, each its own website with its own agent on the open web.", 0.5]] },
+  { id: "waiting", clip: ["family", ["waiting", 0], ["waiting", 4]], cam: [[0, 700, 190, 720], [0.4, 700, 190, 720], [1, 700, 350, 720]], label: "every-door-family.vercel.app",
+    say: [["Every desk gives the same first reply.", 0.5]] },
+  { id: "nurse", clip: ["nurse", ["match", 0], ["ask", 0]], cam: [[0, 330, 60, 820], [0.3, 330, 60, 820], [0.5, 370, 240, 740], [1, 370, 240, 740]], label: "every-door-riverside.vercel.app",
+    say: [["Now we're a nurse at Riverside Hospital.", 0.2], ["His name is on her list, in Nepali script.", 0.2], ["Plain code on the hospital's own server, not AI, finds the likely match and shows her why.", 0.4]] },
+  { id: "yes", clip: ["nurse", ["ask", 0], ["release", 0]], cam: [[0, 370, 330, 700], [1, 370, 330, 700]], label: "every-door-riverside.vercel.app",
+    say: [["But the page won't let her answer until she has asked Suresh, and he says yes.", 0.4]] },
+  { id: "found", split: true, dur: 5.5 },
+  { id: "stranger", clip: ["stranger", ["open", 0.3], ["waiting", 0]], cam: [[0, 150, 0, 1180], [1, 150, 0, 1180]], label: "every-door-family.vercel.app",
+    say: [["Now, someone who isn't family.", 0.2], ["He knows Suresh's name, his age and his tattoo.", 0.3]] },
+  { id: "same", clip: ["stranger", ["waiting", 0], ["waiting", 5]], cam: [[0, 700, 190, 720], [0.35, 700, 190, 720], [0.6, 700, 350, 720], [1, 700, 350, 720]], label: "every-door-family.vercel.app",
+    say: [["He gets the same reply as everyone.", 0.25], ["No match, still checking, or Suresh said no? He can't tell.", 0.5]] },
+  { id: "test", card: "test", say: [["In 200 made-up searches, with typos, wrong ages and missing names, exact search found 4%.", 0.2, "In two hundred made-up searches, with typos, wrong ages and missing names, exact search found four percent."], ["Every Door found all but one.", 0.5]] },
+  { id: "end", card: "end", say: [["Everyone you saw is invented, and real hospitals would still have to join.", 0.3], ["But no family should have to knock on every door.", 1.6]] },
+];

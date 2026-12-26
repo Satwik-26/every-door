@@ -10,7 +10,7 @@ export function registerActions(actions) {
     description: "Fill in the card about the missing person from what the visitor said. Pass only what they told you. Changes only the fields you pass. The visitor can edit it. Sends nothing.",
     inputSchema: { type: "object", additionalProperties: false, properties: {
       name: { type: "string", maxLength: 80, description: "Their name in English letters." },
-      spellings: { type: "array", maxItems: 8, items: { type: "string", maxLength: 80 }, description: "The name in Devanagari, plus other likely ways clerks would write it in English letters." },
+      spellings: { type: "array", maxItems: 8, items: { type: "string", maxLength: 80 }, description: "Other likely ways clerks would write the name, in English letters only." },
       age: { type: "integer", minimum: 1, maximum: 119 }, sex: { type: "string", enum: ["male", "female"] },
       marks: { type: "string", maxLength: 300, description: "Clothes, scars, tattoos, things carried. Write only English, short phrases with commas between. Translate every word, so \"laal shirt\" becomes \"red shirt\"." },
       lastSeen: { type: "string", maxLength: 200, description: "Where they were last. Translate it into short English, such as \"bus near Sona bridge\"." } } } });
