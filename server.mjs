@@ -2,6 +2,7 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
+import { api } from "./lib/api.mjs";
 import { Desk } from "./lib/desk.mjs";
 import { memoryStore } from "./lib/memory-store.mjs";
 
@@ -14,19 +15,8 @@ export function serve({ root, port, host, desk }) {
     const send = (status, body, type = "application/json", more = {}) => { res.writeHead(status, { "content-type": `${type}; charset=utf-8`, "cache-control": "no-store", "x-content-type-options": "nosniff", ...more }); res.end(body); };
     try {
       if (desk && path.startsWith("/api/")) {
-        const staff = path.startsWith("/api/staff/"), cors = staff ? {} : { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
-        if (req.method === "OPTIONS") return send(204, "", "text/plain", cors);
-        let raw = ""; for await (const c of req) { raw += c; if (raw.length > 8000) return send(413, "{}"); }
-        let body = {}; try { body = raw ? JSON.parse(raw) : {}; } catch { return send(400, '{"error":"Bad request."}', undefined, cors); }
-        // Staff calls need this header, which another site's page can't send without CORS.
-        if (staff && req.headers["x-desk"] !== "staff") return send(403, "{}");
-        const route = {
-          "POST /api/ask": () => desk.ask(body, req.socket.remoteAddress), "POST /api/answer": () => desk.answer(String(body.receipt || "")),
-          "POST /api/staff/requests": () => desk.requests(String(body.room || "")), "POST /api/staff/decide": () => desk.decide(body),
-        }[`${req.method} ${path}`];
-        if (!route) return send(404, "{}", undefined, cors);
-        const [status, out] = await route();
-        return send(status, JSON.stringify(out), undefined, cors);
+        const [status, body, headers] = await api(desk, { method: req.method, path, headers: req.headers, visitor: req.socket.remoteAddress, chunks: req });
+        return send(status, body, undefined, headers);
       }
       const file = normalize(path.endsWith("/") ? `${path}index.html` : path);
       if (file.includes("..")) return send(404, "Not found", "text/plain");
