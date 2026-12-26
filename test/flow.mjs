@@ -53,6 +53,7 @@ const bad = await (await browser.newContext()).newPage(); await bad.goto("http:/
 await bad.click("text=A sister looking for Suresh"); await bad.fill("[name=askerName]", "<img src=x onerror=window.hacked=1>");
 await bad.click("text=Choose who to ask"); let sent = 0; bad.on("request", (r) => { if (r.url().endsWith("/api/ask")) sent += 1; });
 await bad.evaluate(async () => (await import("./page.js")).App.page.fillCard({ name: "Someone Else" }));
+assert.equal(await bad.inputValue("[name=spellings]"), "", "a new name drops the old spellings");
 await bad.click("text=Send to ticked desks"); await bad.waitForSelector("text=The card changed while you were choosing"); assert.equal(sent, 0);
 await bad.click("text=Choose who to ask"); await bad.click("text=Send to ticked desks"); await bad.waitForFunction(() => document.querySelectorAll("#answers article").length === 4);
 await bad.goto(`http://localhost:8081/staff/#${await bad.evaluate(() => sessionStorage.getItem("room"))}`); await bad.waitForSelector("text=<img src=x"); assert.equal(await bad.evaluate(() => window.hacked), undefined);

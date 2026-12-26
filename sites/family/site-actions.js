@@ -12,8 +12,8 @@ export function registerActions(actions) {
       name: { type: "string", maxLength: 80, description: "Their name in English letters." },
       spellings: { type: "array", maxItems: 8, items: { type: "string", maxLength: 80 }, description: "The name in Devanagari, plus other likely ways clerks would write it in English letters." },
       age: { type: "integer", minimum: 1, maximum: 119 }, sex: { type: "string", enum: ["male", "female"] },
-      marks: { type: "string", maxLength: 300, description: "Short English phrases separated by commas: clothes, scars, tattoos, things carried." },
-      lastSeen: { type: "string", maxLength: 200, description: "Where they were last, in English." } } } });
+      marks: { type: "string", maxLength: 300, description: "Clothes, scars, tattoos, things carried. Write only English, short phrases with commas between. Translate every word, so \"laal shirt\" becomes \"red shirt\"." },
+      lastSeen: { type: "string", maxLength: 200, description: "Where they were last. Translate it into short English, such as \"bus near Sona bridge\"." } } } });
   actions.register({ name: "ask_desks", effect: "irreversible",
     description: "Send the card to the desks. The browser first shows the visitor every desk and every detail, and they choose. Call website_get_search in the same turn first for the version. A reply of waiting does NOT mean there is no match.",
     inputSchema: { type: "object", additionalProperties: false, required: ["desks", "expectedVersion"], properties: {

@@ -34,6 +34,8 @@ export class App {
       answers: this.asked.map(({ desk, status, message }) => ({ desk: DESKS.find((d) => d.id === desk)?.name, status, message })) };
   }
   fillCard(fields) {
+    // Spellings of the old name would match the wrong person.
+    if (fields.name && fields.name !== this.value("name") && !fields.spellings) fields = { ...fields, spellings: [] };
     for (const [k, v] of Object.entries(fields)) this.form.elements[k].value = Array.isArray(v) ? v.join(", ") : String(v);
     this.version += 1;
     return { ok: true, ...this.getState() };
