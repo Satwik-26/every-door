@@ -21,7 +21,7 @@ The family sees the same "they have your card" for no match, a possible match, a
 
 | What | Result |
 | --- | --- |
-| 200 made-up searches with typos, wrong ages and missing names | exact search found 8 people, Every Door 199 |
+| 200 made-up searches in English letters, with typos, wrong ages or only a first name. Most names on the list are in Nepali script | looking for the exact same letters found 8 people, Every Door showed staff the right person 199 times, with about 1 wrong person per search |
 | 200 searches for people who aren't on the list | staff still saw a possible match 44% of the time, which is why a person always checks |
 | Someone who knows everything about a listed person | gets the same reply as anyone else, for every person on all four lists |
 | 50 cards sent at once by one visitor | 5 accepted, the rest refused |

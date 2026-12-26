@@ -21,6 +21,6 @@ export const SCENES = [
     say: [["Now, someone who isn't family.", 0.2], ["He knows Suresh's name, his age and his tattoo.", 0.3]] },
   { id: "same", clip: ["stranger", ["waiting", 0], ["waiting", 5]], cam: [[0, 700, 190, 720], [0.35, 700, 190, 720], [0.6, 700, 350, 720], [1, 700, 350, 720]], label: "every-door-family.vercel.app",
     say: [["He gets the same reply as everyone.", 0.25], ["No match, still checking, or Suresh said no? He can't tell.", 0.5]] },
-  { id: "test", card: "test", say: [["In 200 made-up searches, with typos, wrong ages and missing names, exact search found 4%.", 0.2, "In two hundred made-up searches, with typos, wrong ages and missing names, exact search found four percent."], ["Every Door found all but one.", 0.5]] },
+  { id: "test", card: "test", say: [["In 200 made-up searches, families typed in English letters, but most names on the lists were in Nepali script.", 0.2], ["Looking for the exact same letters found 8 people.", 0.3], ["Every Door showed staff the right person 199 times.", 1.2]] },
   { id: "end", card: "end", say: [["Everyone you saw is invented, and real hospitals would still have to join.", 0.3], ["But no family should have to knock on every door.", 1.6]] },
 ];
